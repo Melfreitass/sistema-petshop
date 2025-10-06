@@ -1,0 +1,27 @@
+{
+  "name": "petshop",
+  "version": "1.0.0",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "nodemon server.js",
+    "studio": "npx prisma studio"
+  },
+  "keywords": [
+    "Petshop",
+    "Backend",
+    "Banco de dados",
+    "prisma"
+  ],
+  "author": "Melissa Freitas",
+  "license": "MIT",
+  "description": "Atividade: backend em Node.js utilizando Prisma ORM e PostgreSQL, simulando o sistema de um Petshop",
+  "dependencies": {
+    "@prisma/client": "^6.16.3",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "nodemon": "^3.1.10",
+    "prisma": "^6.16.3"
+  }
+}

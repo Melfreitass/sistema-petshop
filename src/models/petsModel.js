@@ -23,3 +23,21 @@ export const create = async (data) => {
         }
     })
 }
+
+export const deletePet = async (id) => {
+    return await prisma.pets.delete({
+        where: { id: Number(id) }
+    })
+}
+
+export const update = async (id, data) => {
+    return await prisma.pets.update({
+        where: { id: Number(id) },
+        data: {
+            ...(data.nome && { nome: data.nome }),
+            ...(data.especie && { especie: data.especie }),
+            ...(data.idade && { idade: Number(data.idade) }),
+            ...(data.dono && { dono: data.dono }),
+        }
+    })
+  }

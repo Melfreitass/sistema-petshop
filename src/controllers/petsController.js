@@ -86,3 +86,60 @@ export const criar = async (req, res) => {
       })
   }
 }
+
+export const apagar = async (req, res) => {
+  try {
+      const id = parseInt(req.params.id);
+
+      const petExiste = await PetsModel.findById(id);
+
+      if (!petExiste) {
+          return res.status(404).json({
+              erro: 'Pet não encontrado com esse id',
+              id: id
+          })
+      }
+
+      await PetsModel.deleteBruxo(id)
+
+      res.status(200).json({
+          mensagem: 'Pet removido com sucesso',
+          petRemovido: petExiste
+      })
+
+  } catch (error) {
+      res.status(500).json({
+          erro: 'Erro ao apagar pet!',
+          detalhes: error.message
+      })
+  }
+}
+
+export const atualizar = async (req, res) => {
+  try {
+      const id = parseInt(req.params.id);
+      const dados = req.body;
+
+      const petExiste = await PetsModel.findById(id);
+
+      if (!petExiste) {
+          return res.status(404).json({
+              erro: 'Pet não encontrado com esse id',
+              id: id
+          })
+      }
+
+      const petAtualizado = await PetsModel.update(id, dados);
+
+      res.status(200).json({
+          mensagem: 'Pet atualizado com sucesso',
+          pet: petAtualizado
+      })
+
+  } catch (error) {
+      res.status(500).json({
+          erro: 'Erro ao atualizar pets',
+          detalhes: error.message
+      })
+  }
+}

@@ -100,7 +100,7 @@ export const apagar = async (req, res) => {
           })
       }
 
-      await PetsModel.deleteBruxo(id)
+      await PetsModel.deletePet(id)
 
       res.status(200).json({
           mensagem: 'Pet removido com sucesso',
